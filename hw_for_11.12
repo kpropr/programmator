@@ -1,0 +1,90 @@
+import random
+import pandas as pd
+import matplotlib.pyplot as plt
+import math
+
+#словарь из марок-моделей
+tachki={
+    "Toyota": [
+        "Camry", "Corolla", "RAV4", "Yaris", "Prius",
+        "Highlander", "Land Cruiser", "Hilux", "Supra", "Avalon",
+    ],
+    "BMW": [
+        "1 Series", "2 Series", "3 Series", "4 Series", "5 Series",
+        "7 Series", "X1", "X3", "X5", "Z4",
+    ],
+    "Hyundai": [
+        "Solaris", "Elantra", "Tucson", "Sonata", "Santa Fe",
+        "Creta", "Kona", "Palisade", "i20", "i30",
+    ],
+    "Kia": [
+        "Rio", "Ceed", "Sportage", "Sorento", "Picanto",
+        "Soul", "Seltos", "Cerato", "Stinger", "Carnival",
+    ],
+    "Volkswagen": [
+        "Golf", "Polo", "Passat", "Jetta", "Tiguan",
+        "Touareg", "Arteon", "Caddy", "Multivan", "Beetle",
+    ],
+    "Ford": [
+        "Focus", "Fiesta", "Mondeo", "Mustang", "Kuga",
+        "Explorer", "Edge", "Ranger", "Fusion", "Escape",
+    ],
+    "hpnda": [
+        "Civic", "Accord", "CR-V", "HR-V", "Jazz",
+        "Pilot", "Odyssey", "City", "Prelude", "Insight",
+    ],
+    "Nissan": [
+        "Almera", "Sentra", "Altima", "Maxima", "Qashqai",
+        "Juke", "X-Trail", "Murano", "Pathfinder", "Leaf",
+    ],
+    "Renault": [
+        "Logan", "Sandero", "Duster", "Clio", "Megane",
+        "Scenic", "Captur", "Arkana", "Koleos", "Twingo",
+    ],
+    "Audi": [
+        "A1", "A3", "A4", "A5", "A6",
+        "A7", "A8", "Q3", "Q5", "TT",
+    ],
+}
+
+rows=[]
+for brand in tachki:
+    for model in tachki[brand]:
+        hp=random.randint(100, 500)
+        rows.append([brand, model, hp])
+df=pd.DataFrame(rows, columns=["марка", "модель", "мощность"])
+
+#групбай-счетколичествамоделейпомарке
+mod_c=df.groupby("марка")["модель"].count()
+
+#пайдиаграмма-соотношениеколичествамоделейпомаркам
+plt.figure()
+plt.pie(mod_c, labels=mod_c.index)
+plt.title("доля моделей среди марок")
+
+#гистограмма-помощностям
+plt.figure()
+plt.hist(df["мощность"], bins=10, edgecolor="black")
+plt.xlabel("мощность")
+plt.ylabel("количетсво")
+
+#графики-гиперболапараболапрямая
+x=range(-5, 6)
+lt=range(-5, 0)
+rt=range(1, 6)
+plt.figure()
+plt.plot(lt, [1/x for x in lt], color="blue", label="y=1/x")
+plt.plot(rt, [1/x for x in rt], color="blue")
+plt.plot(x, [i**2 for i in x], color="red", label="y=x**2")
+plt.plot(x, [2*i+1 for i in x],color="green", label="y=2x+1")
+plt.legend()
+
+#графики-сравнениесложностейфакториалквадратнаялинейнаяконстанта
+n=range(1, 11)
+plt.figure()
+plt.plot(n, [math.factorial(x) for x in n], label="O(n!)")
+plt.plot(n, [x ** 2 for x in n], label="O(n**2)")
+plt.plot(n, n, label="O(n)")
+plt.plot(n, [1] * len(n), label="O(const=1)")
+
+plt.show()
